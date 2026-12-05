@@ -1,11 +1,13 @@
 # EA — Assistant Architecture
 
+[![CI](https://github.com/Ethan-da-Tech-Wizard/desktop-assistant-design/actions/workflows/ci.yml/badge.svg)](https://github.com/Ethan-da-Tech-Wizard/desktop-assistant-design/actions/workflows/ci.yml)
+
 A design workspace for a local desktop assistant, covering scope, workflows, diagrams, pseudocode, and open decisions.
 
 **Status:** Analysis and architecture; no assistant runtime  
-**Built with:** Markdown, Python planning checks, diagrams
+**Built with:** Markdown, Node.js architecture verification tests, Python planning checks, diagrams
 
-[Project guide](docs/PROJECT_GUIDE.md) · [Every file explained](docs/FILE_GUIDE.md) · [Licenses and dependencies](docs/LICENSE_REVIEW.md)
+[Project guide](docs/PROJECT_GUIDE.md) · [Every file explained](docs/FILE_GUIDE.md) · [Licenses and dependencies](docs/LICENSE_REVIEW.md) · [Security policy](SECURITY.md)
 
 ## Start here
 
@@ -21,6 +23,19 @@ A design workspace for a local desktop assistant, covering scope, workflows, dia
 | --- | --- |
 | [brainstorm/](brainstorm/) | Architecture planning, diagrams, and validation notes (64 tracked entries). |
 | [docs/](docs/) | Project documentation, decisions, and reference material (5 tracked entries). |
+
+## Verification
+
+Run the architecture contract suite, shell syntax checks, and Python checks locally:
+
+```bash
+python3 -m py_compile brainstorm/tests/test_math.py
+bash -n brainstorm/*.sh
+node --test brainstorm/tests/test_*.mjs
+python3 -m unittest brainstorm/tests/test_math.py
+```
+
+![Verification output](assets/real-cli-proof.png)
 
 ## Scope and current limits
 

@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Python syntax check
+        run: python3 -m py_compile brainstorm/tests/test_math.py
+
+      - name: Shell script syntax check
+        run: bash -n brainstorm/*.sh
+
+      - name: Run architecture and contract tests (Node.js)
+        run: node --test brainstorm/tests/test_*.mjs
+
+      - name: Run Python math engine test suite
+        run: python3 -m unittest brainstorm/tests/test_math.py -v

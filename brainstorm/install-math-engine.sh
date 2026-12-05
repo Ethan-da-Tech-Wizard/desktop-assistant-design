@@ -15,15 +15,18 @@
 # and prevent pipe masking of intermediate non-zero return codes (-o pipefail).
 set -euo pipefail
 
+# Resolve target Archi workspace directory (override with ARCHI_DIR env var)
+archi_dir="${ARCHI_DIR:-$HOME/archi}"
+
 # ------------------------------------------------------------------------------
 # Phase 1: Isolated Python Virtual Environment Provisioning
 # ------------------------------------------------------------------------------
 # Create clean virtual environment isolating mathematical dependencies
-python3 -m venv /home/user/archi/.venv-math
+python3 -m venv "$archi_dir/.venv-math"
 
 # ------------------------------------------------------------------------------
 # Phase 2: Pinned Symbolic Math Package Installation
 # ------------------------------------------------------------------------------
 # Install SymPy adhering strictly to semantic version range >= 1.14 and < 2.0.0
 # to ensure compatibility with C++ MathEngine IPC protocol and expression serialization.
-/home/user/archi/.venv-math/bin/python -m pip install --disable-pip-version-check 'sympy>=1.14,<2'
+"$archi_dir/.venv-math/bin/python" -m pip install --disable-pip-version-check 'sympy>=1.14,<2'

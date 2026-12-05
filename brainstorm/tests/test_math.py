@@ -11,13 +11,15 @@
 # ==============================================================================
 
 import json
+import os
 from pathlib import Path
 import subprocess
 import unittest
 
 # Virtual environment interpreter and math engine IPC entry point paths
-PYTHON = "/home/user/archi/.venv-math/bin/python"
-ENGINE = Path("/home/user/archi/src/math_engine.py")
+ARCHI_DIR = Path(os.environ.get("ARCHI_DIR", Path.home() / "archi"))
+PYTHON = str(ARCHI_DIR / ".venv-math" / "bin" / "python")
+ENGINE = ARCHI_DIR / "src" / "math_engine.py"
 
 
 class MathTests(unittest.TestCase):
